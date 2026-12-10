@@ -27,352 +27,11 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 
   <!-- Inline Critical CSS for Instant Above-the-Fold Paint -->
-  <style>
-    :root {
-      --bg-page: #ffffff;
-      --bg-soft: #f6faf9;
-      --bg-tint: #eef7f6;
-      --bg-blush: #fdf3f4;
-      --text-primary: #1a242b;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --brand-teal: #0e7c76;
-      --brand-teal-dark: #095e59;
-      --brand-teal-light: #e6f4f3;
-      --brand-accent: #22a8a1;
-      --border-light: #e2e8f0;
-      --border-teal: #bfe3e0;
-      --shadow-sm: 0 2px 8px rgba(15, 35, 45, 0.05);
-      --shadow-md: 0 10px 30px rgba(15, 35, 45, 0.08);
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 22px;
-      --container-max: 1120px;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
-      color: var(--text-primary);
-      background-color: var(--bg-page);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    a {
-      color: var(--brand-teal);
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--container-max);
-      margin-left: auto;
-      margin-right: auto;
-      padding-left: 18px;
-      padding-right: 18px;
-    }
-
-    /* Sticky Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background-color: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-light);
-      transition: box-shadow 0.2s ease;
-    }
-
-    .site-header.is-scrolled {
-      box-shadow: 0 4px 18px rgba(15, 35, 45, 0.08);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 64px;
-      padding-top: 8px;
-      padding-bottom: 8px;
-    }
-
-    .brand-logo-link {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      flex-shrink: 1;
-      min-width: 0;
-    }
-
-    .brand-logo {
-      height: 26px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-weight: 700;
-      text-decoration: none;
-      border-radius: 999px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-      text-align: center;
-      line-height: 1.25;
-    }
-
-    .btn-primary {
-      background-color: var(--brand-teal);
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(14, 124, 118, 0.24);
-    }
-
-    .btn-primary:hover,
-    .btn-primary:focus-visible {
-      background-color: var(--brand-teal-dark);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(14, 124, 118, 0.32);
-    }
-
-    .btn:focus-visible {
-      outline: 3px solid rgba(14, 124, 118, 0.35);
-      outline-offset: 2px;
-    }
-
-    .btn-sm {
-      padding: 10px 18px;
-      font-size: 0.9rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .btn-lg {
-      padding: 16px 30px;
-      font-size: 1.0625rem;
-      width: 100%;
-      max-width: 380px;
-    }
-
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(180deg, #f3faf9 0%, #ffffff 100%);
-      padding: 28px 0 36px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: var(--brand-teal-dark);
-      background-color: var(--brand-teal-light);
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      margin: 0 0 14px;
-      font-size: 1.85rem;
-      line-height: 1.2;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .hero-subheadline {
-      margin: 0 0 22px;
-      font-size: 1.0625rem;
-      line-height: 1.6;
-      color: var(--text-secondary);
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 18px;
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      margin-bottom: 22px;
-    }
-
-    .hero-rating {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .stars {
-      color: #d97706;
-      letter-spacing: 1px;
-    }
-
-    .hero-cta-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .affiliate-disclosure-note {
-      margin: 0;
-      font-size: 0.78rem;
-      line-height: 1.45;
-      color: var(--text-muted);
-      max-width: 440px;
-    }
-
-    .hero-media {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .hero-bottle-frame {
-      position: relative;
-      width: 100%;
-      max-width: 340px;
-      background: radial-gradient(circle at 50% 45%, #dff3f1 0%, #f4faf9 65%, #ffffff 100%);
-      border: 1px solid var(--border-teal);
-      border-radius: var(--radius-lg);
-      padding: 20px 20px 0;
-      display: flex;
-      justify-content: center;
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-    }
-
-    .hero-bottle-img {
-      width: 240px;
-      height: auto;
-      object-fit: contain;
-    }
-
-    /* Trust Badges Row */
-    .trust-bar {
-      background-color: #ffffff;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      align-items: start;
-    }
-
-    .trust-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 6px;
-    }
-
-    .trust-badge-img {
-      width: 54px;
-      height: 54px;
-      object-fit: contain;
-    }
-
-    .trust-label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--text-secondary);
-    }
-
-    @media (min-width: 768px) {
-      .brand-logo {
-        height: 34px;
-      }
-
-      .hero {
-        padding: 48px 0 56px;
-      }
-
-      .hero-grid {
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 44px;
-      }
-
-      .hero h1 {
-        font-size: 2.55rem;
-      }
-
-      .hero-subheadline {
-        font-size: 1.15rem;
-      }
-
-      .btn-lg {
-        width: auto;
-      }
-
-      .hero-bottle-frame {
-        max-width: 380px;
-        padding: 26px 26px 0;
-      }
-
-      .hero-bottle-img {
-        width: 270px;
-      }
-
-      .trust-grid {
-        gap: 24px;
-      }
-
-      .trust-badge-img {
-        width: 74px;
-        height: 74px;
-      }
-
-      .trust-label {
-        font-size: 0.875rem;
-      }
-    }
-  </style>
+  <style>:root{--bg-page:#ffffff;--bg-soft:#f6faf9;--bg-tint:#eef7f6;--bg-blush:#fdf3f4;--text-primary:#1a242b;--text-secondary:#475569;--text-muted:#64748b;--brand-teal:#0e7c76;--brand-teal-dark:#095e59;--brand-teal-light:#e6f4f3;--brand-accent:#22a8a1;--border-light:#e2e8f0;--border-teal:#bfe3e0;--shadow-sm:0 2px 8px rgba(15,35,45,0.05);--shadow-md:0 10px 30px rgba(15,35,45,0.08);--radius-sm:8px;--radius-md:14px;--radius-lg:22px;--container-max:1120px}*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65;color:var(--text-primary);background-color:var(--bg-page);-webkit-font-smoothing:antialiased}img{max-width:100%;height:auto;display:block}a{color:var(--brand-teal)}.container{width:100%;max-width:var(--container-max);margin-left:auto;margin-right:auto;padding-left:18px;padding-right:18px}.site-header{position:sticky;top:0;z-index:100;background-color:rgba(255,255,255,0.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--border-light);transition:box-shadow 0.2s ease}.site-header.is-scrolled{box-shadow:0 4px 18px rgba(15,35,45,0.08)}.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding-top:8px;padding-bottom:8px}.brand-logo-link{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:1;min-width:0}.brand-logo{height:26px;width:auto;object-fit:contain}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;text-decoration:none;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:background-color 0.18s ease,transform 0.18s ease,box-shadow 0.18s ease;text-align:center;line-height:1.25}.btn-primary{background-color:var(--brand-teal);color:#ffffff;box-shadow:0 6px 16px rgba(14,124,118,0.24)}.btn-primary:hover,.btn-primary:focus-visible{background-color:var(--brand-teal-dark);transform:translateY(-1px);box-shadow:0 8px 20px rgba(14,124,118,0.32)}.btn:focus-visible{outline:3px solid rgba(14,124,118,0.35);outline-offset:2px}.btn-sm{padding:10px 18px;font-size:0.9rem;white-space:nowrap;flex-shrink:0}.btn-lg{padding:16px 30px;font-size:1.0625rem;width:100%;max-width:380px}.hero{background:linear-gradient(180deg,#f3faf9 0%,#ffffff 100%);padding:28px 0 36px;border-bottom:1px solid var(--border-light)}.hero-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:0.8125rem;font-weight:600;letter-spacing:0.03em;text-transform:uppercase;color:var(--brand-teal-dark);background-color:var(--brand-teal-light);padding:6px 12px;border-radius:999px;margin-bottom:14px}.hero h1{margin:0 0 14px;font-size:1.85rem;line-height:1.2;font-weight:800;letter-spacing:-0.02em;color:var(--text-primary)}.hero-subheadline{margin:0 0 22px;font-size:1.0625rem;line-height:1.6;color:var(--text-secondary)}.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-size:0.875rem;color:var(--text-muted);margin-bottom:22px}.hero-rating{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--text-primary)}.stars{color:#d97706;letter-spacing:1px}.hero-cta-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.affiliate-disclosure-note{margin:0;font-size:0.78rem;line-height:1.45;color:var(--text-muted);max-width:440px}.hero-media{display:flex;justify-content:center;align-items:center}.hero-bottle-frame{position:relative;width:100%;max-width:340px;background:radial-gradient(circle at 50% 45%,#dff3f1 0%,#f4faf9 65%,#ffffff 100%);border:1px solid var(--border-teal);border-radius:var(--radius-lg);padding:20px 20px 0;display:flex;justify-content:center;overflow:hidden;box-shadow:var(--shadow-md)}.hero-bottle-img{width:240px;height:auto;object-fit:contain}.trust-bar{background-color:#ffffff;padding:22px 0;border-bottom:1px solid var(--border-light)}.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:start}.trust-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}.trust-badge-img{width:54px;height:54px;object-fit:contain}.trust-label{font-size:0.72rem;font-weight:600;line-height:1.25;color:var(--text-secondary)}@media(min-width:768px){.brand-logo{height:34px}.hero{padding:48px 0 56px}.hero-grid{grid-template-columns:1.2fr 0.8fr;gap:44px}.hero h1{font-size:2.55rem}.hero-subheadline{font-size:1.15rem}.btn-lg{width:auto}.hero-bottle-frame{max-width:380px;padding:26px 26px 0}.hero-bottle-img{width:270px}.trust-grid{gap:24px}.trust-badge-img{width:74px;height:74px}.trust-label{font-size:0.875rem}}</style>
 
   <!-- Main Stylesheet (Non-blocking load + noscript fallback) -->
-  <link rel="stylesheet" href="css/styles.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="css/styles.css"></noscript>
+  <link rel="stylesheet" href="css/styles.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="css/styles.min.css"></noscript>
 
   <!-- Structured Data for SEO -->
   <script type="application/ld+json">
@@ -519,6 +178,7 @@
           alt="South Beach Skin Lab"
           width="470"
           height="85"
+          decoding="async"
           class="brand-logo"
         >
       </a>
@@ -568,6 +228,7 @@
               width="322"
               height="602"
               fetchpriority="high"
+              decoding="async"
               class="hero-bottle-img"
             >
           </div>
@@ -585,6 +246,8 @@
               alt="Free Shipping and Fast Delivery Badge"
               width="200"
               height="200"
+              loading="lazy"
+              decoding="async"
               class="trust-badge-img"
             >
             <span class="trust-label">Fast US Delivery</span>
@@ -595,6 +258,8 @@
               alt="Clinically Proven Formula Badge"
               width="200"
               height="200"
+              loading="lazy"
+              decoding="async"
               class="trust-badge-img"
             >
             <span class="trust-label">Clinically Studied Actives</span>
@@ -605,6 +270,8 @@
               alt="Made in USA Quality Badge"
               width="200"
               height="200"
+              loading="lazy"
+              decoding="async"
               class="trust-badge-img"
             >
             <span class="trust-label">Made in the USA</span>
@@ -615,6 +282,8 @@
               alt="Number 1 Doctor Recommended Badge"
               width="322"
               height="322"
+              loading="lazy"
+              decoding="async"
               class="trust-badge-img"
             >
             <span class="trust-label">Doctor Formulated</span>
@@ -1095,6 +764,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.min.js" defer></script>
 </body>
 </html>
